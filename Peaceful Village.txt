@@ -1,0 +1,917 @@
+#include <GL/glut.h> // Windows (MinGW/FreeGLUT) er jonno shothik kora holo
+#include <stdio.h>
+#include <math.h>
+
+float cloud1PositionX = 0.0f;
+float cloud2PositionX = 0.0f;
+float cloud3PositionX = 0.0f;
+float cloudSpeed = 0.05f;
+
+void init(void)
+{
+  glClearColor(0.320, 0.671, 1.00, 1.0);
+  glMatrixMode(GL_PROJECTION);
+  glLoadIdentity();
+  glOrtho(-0.0, 80.0, 0.0, 80.0, -1.0, 1.0);
+  
+}
+
+void  circle(GLfloat  rx,  GLfloat  ry,  GLfloat cx,  GLfloat cy)
+{
+    glBegin(GL_TRIANGLE_FAN);
+    glVertex2f(cx, cy);
+
+    for  (int i=0; i<= 100;i++ )
+    {
+        float angle= 2.0f*3.1416*i/100;
+
+        float x= rx * cosf(angle);
+        float y= ry * sinf(angle);
+
+        glVertex2f(x+cx,y+cy);
+    }
+}
+   // Function to draw a single triangle
+void drawTriangle(float color[3], int vertex1[2], int vertex2[2], int vertex3[2]) {
+    glBegin(GL_TRIANGLES);
+        glColor3f(color[0], color[1], color[2]);
+        glVertex2i(vertex1[0], vertex1[1]);
+        glVertex2i(vertex2[0], vertex2[1]);
+        glVertex2i(vertex3[0], vertex3[1]);
+    glEnd();
+}
+
+
+void Draw()
+{
+ glClear(GL_COLOR_BUFFER_BIT);
+
+
+
+
+ //_______HILL__________
+
+   glColor3f( 0.139, 0.770, 0.423); //Hill BR
+   circle( 30,20, 65, 20);
+   glEnd();
+   glColor3f( 0.139, 0.770, 0.423);; //Hill BL
+   circle( 30,20, 12, 20);
+   glEnd();
+
+//right 2nd house start------
+    glBegin(GL_QUADS);
+    glColor3f(0.950, 0.932, 0.732);
+    glVertex2i(60, 28);
+    glVertex2i(73, 28);    //body
+    glVertex2i(73, 37);
+    glVertex2i(60, 37);
+    glEnd();
+    
+    glBegin(GL_QUADS); //roof
+    glColor3f(0.554, 0.750, 0.345);
+    glVertex2i(58, 37);
+    glVertex2i(75, 37);
+    glVertex2i(71, 43);
+    glVertex2i(62, 43);
+    glEnd();
+    
+    glBegin(GL_QUADS); //door
+    glColor3f(0.660, 0.383, 0.447);
+    glVertex2i(64, 28);
+    glVertex2i(68, 28);
+    glVertex2i(68, 33);
+    glVertex2i(64, 33);
+    glEnd();
+    
+    glBegin(GL_TRIANGLES);
+    glColor3f(0.563, 0.660, 0.383);
+    glVertex2i(68, 37);
+    glVertex2i(75, 37);
+    glVertex2i(71, 43);
+    glEnd();
+    
+    glBegin(GL_LINES);
+    glColor3f(0.0, 0.0, 0.0);
+    glVertex2i(68, 28);
+    glVertex2i(68, 37);
+    glEnd();
+    
+    glBegin(GL_QUADS);
+    glColor3f(0.0450, 0.515, 0.750);
+    glVertex2i(61, 32);
+    glVertex2i(63, 32);   //window 1
+    glVertex2i(63, 34);
+    glVertex2i(61, 34);
+    glEnd();
+    
+    glBegin(GL_LINES);
+    glColor3f(0.0, 0.0, 0.0);
+    glVertex2i(61, 28);
+    glVertex2i(61, 37);
+    glEnd();
+    
+    glBegin(GL_LINES);
+    glColor3f(0.0, 0.0, 0.0);
+    glVertex2i(63, 28);
+    glVertex2i(63, 37);
+    glEnd();
+    
+    glBegin(GL_LINES);
+    glColor3f(1.0, 1.0, 1.0);
+    glVertex2i(62, 32);
+    glVertex2i(62, 34);
+    glEnd();
+    
+    glBegin(GL_LINES);
+    glColor3f(1.0, 1.0, 1.0);
+    glVertex2i(61, 33);
+    glVertex2i(63, 33);
+    glEnd();
+    
+    glBegin(GL_QUADS);
+    glColor3f(0.0450, 0.515, 0.750);
+    glVertex2i(70, 32);
+    glVertex2i(72, 32);  //window 2
+    glVertex2i(72, 34);
+    glVertex2i(70, 34);
+    glEnd();
+    
+    glBegin(GL_LINES);
+    glColor3f(0.0, 0.0, 0.0);
+    glVertex2i(70, 30);
+    glVertex2i(70, 37);
+    glEnd();
+    
+    glBegin(GL_LINES);
+    glColor3f(0.0, 0.0, 0.0);
+    glVertex2i(72, 28);
+    glVertex2i(72, 37);
+    glEnd();
+    
+    glBegin(GL_LINES);
+    glColor3f(1.0, 1.0, 1.0);
+    glVertex2i(71, 32);
+    glVertex2i(71, 34);
+    glEnd();
+    
+    glBegin(GL_LINES);
+    glColor3f(1.0, 1.0, 1.0);
+    glVertex2i(70, 33);
+    glVertex2i(72, 33);
+    glEnd();
+    
+    glBegin(GL_LINES);
+    glColor3f(0.180, 0.120, 0.0306);
+    glVertex2i(60, 28);
+    glVertex2i(60, 37);
+    glEnd();
+    
+    glBegin(GL_LINES);
+    glColor3f(0.180, 0.120, 0.0306);
+    glVertex2i(60, 37);
+    glVertex2i(73, 37);
+    glEnd();
+    
+    glBegin(GL_LINES);
+    glColor3f(0.180, 0.120, 0.0306);
+    glVertex2i(73, 37);
+    glVertex2i(73, 28);
+    glEnd();
+    
+    glBegin(GL_LINES);
+    glColor3f(0.180, 0.120, 0.0306);
+    glVertex2i(58, 37);
+    glVertex2i(75, 37);
+    glEnd();
+    
+    glBegin(GL_LINES);
+    glColor3f(0.180, 0.120, 0.0306);
+    glVertex2i(58, 37);
+    glVertex2i(62, 43);
+    glEnd();
+    
+    glBegin(GL_LINES);
+    glColor3f(0.180, 0.120, 0.0306);
+    glVertex2i(62, 43);
+    glVertex2i(71, 43);
+    glEnd();
+    
+    glBegin(GL_LINES);
+    glColor3f(0.180, 0.120, 0.0306);
+    glVertex2i(71, 43);
+    glVertex2i(75, 37);
+    glEnd();
+    
+    glBegin(GL_LINES);
+    glColor3f(0.180, 0.120, 0.0306);
+    glVertex2i(71, 43);
+    glVertex2i(68, 37);
+    glEnd();
+    
+//right 2nd house end------
+    
+    //left 3rd chris tree start-----
+    
+    glBegin(GL_QUADS);
+    glColor3f(0.780, 0.441, 0.0546);
+    glVertex2i(4.6, 27);
+    glVertex2i(5.4, 27);
+    glVertex2i(5.4, 30);
+    glVertex2i(4.6, 30);
+    glEnd();
+    
+    glBegin(GL_TRIANGLES);
+    glColor3f(0.0462, 0.610, 0.0366);
+    glVertex2f(3, 30);
+    glVertex2f(6, 30);
+    glVertex2f(4.5, 35);
+    glEnd();
+//
+    glColor3f(0.0462, 0.610, 0.0366);
+    circle( 1.32,1.2, 4.5, 30.6);
+    glEnd();
+    
+    //left 3rd chris tree end-----
+    
+    //most left round tree start----
+    glBegin(GL_QUADS);
+    glColor3f(0.780, 0.441, 0.0546);
+    glVertex2i(9, 27);
+    glVertex2i(10, 27);
+    glVertex2i(10, 30);
+    glVertex2i(9, 30);
+    glEnd();
+    
+    glColor3f(0.0462, 0.610, 0.0366);
+    circle( 2.32,1.2, 9.5, 31);
+    glEnd();
+    
+    glColor3f(0.0462, 0.610, 0.0366);
+    circle( 2,3, 9.5, 32.7);
+    glEnd();
+    
+    //most left round tree end----
+    
+    // Bush right start-----
+    glColor3f(0.0462, 0.610, 0.0366);
+    circle( 2.32,2, 75, 28);
+    glEnd();
+    glColor3f(0.0462, 0.610, 0.0366);
+    circle( 2.32,3, 78, 28);
+    glEnd();
+    
+    //bussh end-----
+
+
+
+   glColor3f(0.332, 0.820, 0.246); //Hill L
+   circle( 70,30, 40, 2);
+   glEnd();
+    
+    // Most left house start-----
+    
+    glBegin(GL_QUADS);
+    glColor3f(0.950, 0.932, 0.732);
+    glVertex2i(10, 18);
+    glVertex2i(23, 18);   //main body
+    glVertex2i(23, 26);
+    glVertex2i(10, 26);
+    glEnd();
+    
+    glBegin(GL_QUADS);
+    glColor3f(0.554, 0.750, 0.345);
+    glVertex2i(9,26);
+    glVertex2i(25,26);   //roof
+    glVertex2i(22,29);
+    glVertex2i(13,29);
+    glEnd();
+    
+    glBegin(GL_LINES);
+    glColor3f(0.0, 0.0, 0.0);
+    glVertex2i(16, 20);
+    glVertex2i(16, 26);
+    glEnd();
+    
+    glBegin(GL_LINES);
+    glColor3f(0.0, 0.0, 0.0);
+    glVertex2i(9, 26);
+    glVertex2i(25, 26);
+    glEnd();
+    
+    glBegin(GL_LINES);
+    glColor3f(0.0, 0.0, 0.0);
+    glVertex2i(9, 26);
+    glVertex2i(13, 29);
+    glEnd();
+    
+    glBegin(GL_LINES);
+    glColor3f(0.0, 0.0, 0.0);
+    glVertex2i(13, 29);
+    glVertex2i(16, 26);
+    glEnd();
+    
+    glBegin(GL_LINES);
+    glColor3f(0.0, 0.0, 0.0);
+    glVertex2i(13, 29);
+    glVertex2i(22, 29);
+    glEnd();
+    
+    glBegin(GL_LINES);
+    glColor3f(0.0, 0.0, 0.0);
+    glVertex2i(22, 29);
+    glVertex2i(25, 26);
+    glEnd();
+    
+    glBegin(GL_QUADS);
+    glColor3f(0.4, 0.4, 0.4);
+    glVertex2i(12,18);
+    glVertex2i(14,18);   //door
+    glVertex2i(14,22);
+    glVertex2i(12,22);
+    glEnd();
+    
+    glBegin(GL_LINES);
+    glColor3f(0.0, 0.0, 0.0);
+    glVertex2i(12, 18);
+    glVertex2i(12, 27);
+    glEnd();
+    
+    glBegin(GL_LINES);
+    glColor3f(0.0, 0.0, 0.0);
+    glVertex2i(14, 18);
+    glVertex2i(14, 27);
+    glEnd();
+    
+    glBegin(GL_LINES);
+    glColor3f(0.0, 0.0, 0.0);
+    glVertex2i(10, 10);
+    glVertex2i(10, 26);
+    glEnd();
+    
+    glBegin(GL_TRIANGLES);
+    glColor3f(0.950, 0.636, 0.0950);
+    glVertex2i(9, 26);
+    glVertex2i(16, 26); //Roof triangle
+    glVertex2i(13, 29);
+    glEnd();
+    
+    glBegin(GL_LINES);
+    glColor3f(0.0, 0.0, 0.0);
+    glVertex2i(18, 20);
+    glVertex2i(18, 26);
+    glEnd();
+    
+    
+    glBegin(GL_QUADS);
+    glColor3f(0.0450, 0.515, 0.750);
+    glVertex2i(18, 20);
+    glVertex2i(21, 20); //window
+    glVertex2i(21, 23);
+    glVertex2i(18, 23);
+    glEnd();
+    // Most left house end-----
+    
+    //2nd left house start----
+    glBegin(GL_QUADS);
+    glColor3f(0.950, 0.932, 0.732);
+    glVertex2i(23, 20);
+    glVertex2i(40, 20);   //main body
+    glVertex2i(40, 30);
+    glVertex2i(23, 30);
+    glEnd();
+    
+    glBegin(GL_LINES);
+    glColor3f(0.0, 0.0, 0.0);
+    glVertex2i(23, 20);
+    glVertex2i(23, 30);
+    glEnd();
+    
+    glBegin(GL_QUADS);
+    glColor3f(0.920, 0.444, 0.0552);
+    glVertex2i(21, 30);
+    glVertex2i(42, 30); //Roof
+    glVertex2i(38, 36);
+    glVertex2i(25, 36);
+    glEnd();
+    
+    glBegin(GL_TRIANGLES);
+    glColor3f(0.960, 0.858, 0.403);
+    glVertex2i(34, 30);
+    glVertex2i(42, 30); //Roof riangle
+    glVertex2i(38, 36);
+    glEnd();
+    
+    glBegin(GL_LINES);
+    glColor3f(0.0, 0.0, 0.0);
+    glVertex2i(21, 30);
+    glVertex2i(25, 36);
+    glEnd();
+    
+    glBegin(GL_LINES);
+    glColor3f(0.0, 0.0, 0.0);
+    glVertex2i(25, 36);
+    glVertex2i(38, 36);
+    glEnd();
+    
+    glBegin(GL_LINES);
+    glColor3f(0.0, 0.0, 0.0);
+    glVertex2i(38, 36);
+    glVertex2i(34, 30);
+    glEnd();
+    
+    glBegin(GL_LINES);
+    glColor3f(0.0, 0.0, 0.0);
+    glVertex2i(21, 30);
+    glVertex2i(34, 30);
+    glEnd();
+    
+    glBegin(GL_LINES);
+    glColor3f(0.0, 0.0, 0.0);
+    glVertex2i(34, 30);
+    glVertex2i(42, 30);
+    glEnd();
+    
+    glBegin(GL_LINES);
+    glColor3f(0.0, 0.0, 0.0);
+    glVertex2i(38, 36);
+    glVertex2i(42, 30);
+    glEnd();
+    
+    glBegin(GL_LINES);
+    glColor3f(0.0, 0.0, 0.0);
+    glVertex2i(34, 20);
+    glVertex2i(34, 30);
+    glEnd();
+    
+    glBegin(GL_QUADS);
+    glColor3f(0.0450, 0.515, 0.750);
+    glVertex2i(35, 23);
+    glVertex2i(39, 23); //window right
+    glVertex2i(39, 26);
+    glVertex2i(35, 26);
+    glEnd();
+    
+    glBegin(GL_LINES);
+    glColor3f(1.0, 1.0, 1.0);
+    glVertex2i(37, 23);
+    glVertex2i(37, 26);
+    glEnd();
+    
+    glBegin(GL_LINES);
+    glColor3f(1.0, 1.0, 1.0);
+    glVertex2f(35, 24.5);
+    glVertex2f(39, 24.5);
+    glEnd();
+    
+    glBegin(GL_LINES);
+    glColor3f(0.0, 0.0, 0.0);
+    glVertex2i(23, 26);
+    glVertex2i(40, 26);
+    glEnd();
+    
+    glBegin(GL_LINES);
+    glColor3f(0.0, 0.0, 0.0);
+    glVertex2i(23, 23);
+    glVertex2i(40, 23);
+    glEnd();
+    
+    glBegin(GL_QUADS);
+    glColor3f(0.0450, 0.515, 0.750);
+    glVertex2i(25, 23);
+    glVertex2i(28, 23); //window left left
+    glVertex2i(28, 26);
+    glVertex2i(25, 26);
+    glEnd();
+    
+    glBegin(GL_LINES);
+    glColor3f(1.0, 1.0, 1.0);
+    glVertex2f(26.5, 23);
+    glVertex2f(26.5, 26);
+    glEnd();
+    
+    glBegin(GL_LINES);
+    glColor3f(1.0, 1.0, 1.0);
+    glVertex2f(25, 24.5);
+    glVertex2f(28, 24.5);
+    glEnd();
+    
+    glBegin(GL_QUADS);
+    glColor3f(0.0450, 0.515, 0.750);
+    glVertex2i(30, 23);
+    glVertex2i(33, 23); //window left right
+    glVertex2i(33, 26);
+    glVertex2i(30, 26);
+    glEnd();
+    
+    glBegin(GL_LINES);
+    glColor3f(1.0, 1.0, 1.0);
+    glVertex2f(31.5, 23);
+    glVertex2f(31.5, 26);
+    glEnd();
+    
+    glBegin(GL_LINES);
+    glColor3f(1.0, 1.0, 1.0);
+    glVertex2f(29.5, 24.5);
+    glVertex2f(33, 24.5);
+    glEnd();
+ 
+    
+    glBegin(GL_QUADS);
+    glColor3f(0.650, 0.456, 0.234);
+    glVertex2i(26, 34);
+    glVertex2i(28, 34); //chimnee
+    glVertex2i(28, 38);
+    glVertex2i(26, 38);
+    glEnd();
+    
+    glBegin(GL_LINES);
+    glColor3f(0.0, 0.0, 0.0);
+    glVertex2i(26, 34);
+    glVertex2i(26, 38);
+    glEnd();
+    
+    glBegin(GL_LINES);
+    glColor3f(0.0, 0.0, 0.0);
+    glVertex2i(26, 34);
+    glVertex2i(28, 34);
+    glEnd();
+    
+    glBegin(GL_LINES);
+    glColor3f(0.0, 0.0, 0.0);
+    glVertex2i(28, 34);
+    glVertex2i(28, 38);
+    glEnd();
+    
+    glBegin(GL_LINES);
+    glColor3f(0.0, 0.0, 0.0);
+    glVertex2i(26, 38);
+    glVertex2i(28, 38);
+    glEnd();
+    
+    
+    
+    //2nd left house end----
+    //Big House start-----
+    
+    
+    glBegin(GL_QUADS);
+    glColor3f(0.950, 0.932, 0.732);
+    glVertex2i(40, 20);
+    glVertex2i(55, 20); //body
+    glVertex2i(55, 30);
+    glVertex2i(40, 30);
+    glEnd();
+    
+    glBegin(GL_LINES);
+    glColor3f(0.180, 0.120, 0.0306);
+    glVertex2i(49, 20);
+    glVertex2i(49, 30);
+    glEnd();
+    
+    glBegin(GL_LINES);
+    glColor3f(0.180, 0.120, 0.0306);
+    glVertex2i(55, 20);
+    glVertex2i(55, 30);
+    glEnd();
+    
+    glBegin(GL_LINES);
+    glColor3f(0.180, 0.120, 0.0306);
+    glVertex2i(49, 30);
+    glVertex2i(55, 30);
+    glEnd();
+    
+    glBegin(GL_LINES);
+    glColor3f(0.180, 0.120, 0.0306);
+    glVertex2i(40, 20);
+    glVertex2i(40, 30);
+    glEnd();
+    
+    glBegin(GL_LINES);
+    glColor3f(0.180, 0.120, 0.0306);
+    glVertex2f(42.9, 20.0);
+    glVertex2f(42.9, 30.0);
+    glEnd();
+    
+    glBegin(GL_LINES);
+    glColor3f(0.180, 0.120, 0.0306);
+    glVertex2i(47, 20);
+    glVertex2i(47, 30);
+    glEnd();
+    
+    
+    
+    
+    glBegin(GL_QUADS);
+    glColor3f(0.950, 0.636, 0.0950);
+    glVertex2i(37, 30);
+    glVertex2i(58, 30);
+    glVertex2i(52, 40);  //roof
+    glVertex2i(42, 40);
+    glEnd();
+    
+    glBegin(GL_TRIANGLES);
+    glColor3f(0.960, 0.858, 0.403);
+    glVertex2i(48, 30);
+    glVertex2i(58, 30);
+    glVertex2i(52, 40);
+    glEnd();
+    
+    glBegin(GL_LINES);
+    glColor3f(0.180, 0.120, 0.0306);
+    glVertex2i(48, 30);
+    glVertex2i(52, 40);
+    glEnd();
+    
+    glBegin(GL_LINES);
+    glColor3f(0.180, 0.120, 0.0306);
+    glLineWidth(10.0);
+    glVertex2i(58, 30);
+    glVertex2i(52, 40);
+    glEnd();
+    
+    glBegin(GL_QUADS);
+    glColor3f(0.420, 0.320, 0.0882);
+    glVertex2i(43, 20);
+    glVertex2i(47, 20);         //door
+    glVertex2i(47, 26);
+    glVertex2i(43, 26);
+    glEnd();
+    
+    glBegin(GL_QUADS);
+    glColor3f(0.0450, 0.515, 0.750);
+    glVertex2i(51, 24);
+    glVertex2i(54, 24);         //window
+    glVertex2i(54, 27);
+    glVertex2i(51, 27);
+    glEnd();
+    
+    glBegin(GL_LINES);
+    glColor3f(0.0, 0.0, 0.0);
+    glVertex2i(51, 20);
+    glVertex2i(51, 30);
+    glEnd();
+    
+    glBegin(GL_LINES);
+    glColor3f(0.0, 0.0, 0.0);
+    glVertex2i(54, 20);
+    glVertex2i(54, 30);
+    glEnd();
+    
+    glBegin(GL_LINES);
+    glColor3f(1.0, 1.0, 1.0);
+    glVertex2f(51, 25.5);    //window lines horizontal
+    glVertex2f(54, 25.5);
+    glEnd();
+    
+    
+    
+    glBegin(GL_QUADS);
+    glColor3f(0.650, 0.456, 0.234);
+    glVertex2i(48, 40);
+    glVertex2i(50, 40);         //chimnee
+    glVertex2i(50, 42);
+    glVertex2i(48, 42);
+    glEnd();
+    
+    glBegin(GL_LINES);
+    glColor3f(0.0, 0.0, 0.0);
+    glVertex2i(48, 40);
+    glVertex2i(48, 42);
+    glEnd();
+    
+    glBegin(GL_LINES);
+    glColor3f(0.0, 0.0, 0.0);
+    glVertex2i(48, 40);
+    glVertex2i(50, 40);
+    glEnd();
+    
+    glBegin(GL_LINES);
+    glColor3f(0.0, 0.0, 0.0);
+    glVertex2i(50, 40);
+    glVertex2i(50, 42);
+    glEnd();
+    
+    glBegin(GL_LINES);
+    glColor3f(0.180, 0.120, 0.0306);
+    glVertex2i(48, 42);  // chimnee top
+    glVertex2i(50, 42);
+    glEnd();
+    
+    glBegin(GL_LINES);
+    glColor3f(0.180, 0.120, 0.0306);
+    glVertex2i(37, 30);
+    glVertex2i(58, 30);
+    glEnd();
+    
+    glBegin(GL_LINES);
+    glColor3f(0.180, 0.120, 0.0306);
+    glVertex2i(37, 30);
+    glVertex2i(42, 40);
+    glEnd();
+    
+    glBegin(GL_LINES);
+    glColor3f(0.180, 0.120, 0.0306);
+    glVertex2i(42, 40);
+    glVertex2i(52, 40);
+    glEnd();
+    
+    glBegin(GL_LINES);
+    glColor3f(1.0, 1.0, 1.0);
+    glVertex2f(52.5, 27);    //window lines virtical
+    glVertex2f(52.5, 24);
+    glEnd();
+    
+    glColor3f(0.0450, 0.515, 0.750); //big house ventilator
+    circle(1,1,52.5,34);
+    glEnd();
+    
+    //Big House end-----
+    
+    // Right big tree start------
+    glBegin(GL_POLYGON);
+    glColor3f(0.580, 0.430, 0.0812);
+           glVertex2f(66.5,16);
+           glVertex2f(68,16);
+           glVertex2f(68,35);
+           glVertex2f(66.5,35);
+           glEnd();
+
+   
+
+   glColor3f( 0.0462, 0.610, 0.0366);
+      circle( 2,6, 67, 30); //radius, area
+      circle( 5,3, 67, 30);
+      circle( 1,2, 65, 33.5);
+      circle( 1,2, 64, 32.5);
+
+      circle( 1,2, 70, 32.5);
+      circle( 1,2, 69, 33.5);
+      circle( 1.8,1.8, 65, 27);
+      circle( 1.8,1.8, 70, 27);
+
+      glEnd();
+    
+    // Right big tree end------
+
+   glColor3f(0.464, 0.900, 0.108); //Hill M
+   circle( 55,20, 40, 2);
+   glEnd();
+    
+    // left christ tree start-----
+    glBegin(GL_QUADS);
+    glColor3f(0.780, 0.441, 0.0546);
+    glVertex2i(30, 16);
+    glVertex2i(31, 16);
+    glVertex2i(31, 20);
+    glVertex2i(30, 20);
+    glEnd();
+    
+    glBegin(GL_TRIANGLES);
+    glColor3f(0.0462, 0.610, 0.0366);
+    glVertex2f(27.5, 20);
+    glVertex2f(33.5, 20);
+    glVertex2f(30.5, 28);
+    glEnd();
+    
+    glColor3f(0.0462, 0.610, 0.0366);
+    circle( 2.9,1.2, 30.5, 20);
+    glEnd();
+    
+    
+    // left christ tree end-----
+    
+    //left 2nd christ tree start-----
+    glBegin(GL_QUADS);
+    glColor3f(0.780, 0.441, 0.0546);
+    glVertex2i(20, 16);
+    glVertex2i(21, 16);
+    glVertex2i(21, 20);
+    glVertex2i(20, 20);
+    glEnd();
+    
+    glBegin(GL_TRIANGLES);
+    glColor3f(0.0462, 0.610, 0.0366);
+    glVertex2f(18.5, 20);
+    glVertex2f(22.5, 20);
+    glVertex2f(20.5, 26);
+    glEnd();
+    
+    glColor3f(0.0462, 0.610, 0.0366);
+    circle( 2.0,1.2, 20.5, 20);
+    glEnd();
+    
+    //left 2nd christ tree end-----
+    
+    
+
+   glColor3f(0.840, 0.647, 0.118); //Hill F
+   circle( 50,15, 63, -2);
+   glEnd();
+    
+
+    
+    
+    // Moving cloud 1
+        glPushMatrix();
+        glTranslatef(cloud1PositionX, 0.0f, 0.0f);
+        
+        glColor3f(1, 1, 1);
+        circle(2, 5, 40, 61); // Cloud part 1
+        circle(5, 2, 40, 60); // Cloud part 2
+        circle(3.5, 3.5, 40, 61); // Cloud part 3
+        glEnd();
+        
+        glBegin(GL_QUADS);
+        glColor3f(0.320, 0.671, 1.00);
+        glVertex2i(35, 55);
+        glVertex2i(45, 55);
+        glVertex2i(45, 59);
+        glVertex2i(35, 59);
+        glEnd();
+
+        glPopMatrix();
+        
+        // Moving cloud 2
+        glPushMatrix();
+        glTranslatef(cloud2PositionX, 0.0f, 0.0f);
+        
+        glColor3f(1, 1, 1);
+        circle(2, 5, 10, 69); // Cloud part 1
+        circle(5, 2, 10, 68); // Cloud part 2
+        circle(3.5, 3.5, 10, 69); // Cloud part 3
+        glEnd();
+        
+        glBegin(GL_QUADS);
+        glColor3f(0.320, 0.671, 1.00);
+        glVertex2i(5, 63);
+        glVertex2i(15, 63);
+        glVertex2i(15, 67);
+        glVertex2i(5, 67);
+        glEnd();
+
+        glPopMatrix();
+
+        // Moving cloud 3
+        glPushMatrix();
+        glTranslatef(cloud3PositionX, 0.0f, 0.0f);
+        
+        glColor3f(1, 1, 1);
+        circle(2, 5, 70, 69); // Cloud part 1
+        circle(5, 2, 70, 68); // Cloud part 2
+        circle(3.5, 3.5, 70, 69); // Cloud part 3
+        glEnd();
+        
+        glBegin(GL_QUADS);
+        glColor3f(0.320, 0.671, 1.00);
+        glVertex2i(65, 63);
+        glVertex2i(75, 63);
+        glVertex2i(75, 67);
+        glVertex2i(65, 67);
+        glEnd();
+
+        glPopMatrix();
+        
+
+
+     glutSwapBuffers();
+     }
+
+void update(int value)
+{
+    cloud1PositionX += cloudSpeed;
+    cloud2PositionX += cloudSpeed;
+    cloud3PositionX += cloudSpeed;
+
+    if (cloud1PositionX > 80.0f)
+    {
+        cloud1PositionX = -40.0f;
+    }
+
+    if (cloud2PositionX > 80.0f)
+    {
+        cloud2PositionX = -40.0f;
+    }
+
+    if (cloud3PositionX > 80.0f)
+    {
+        cloud3PositionX = -40.0f;
+    }
+
+    glutPostRedisplay();
+    glutTimerFunc(16, update, 0);
+}
+
+     int main(int argc,char **argv){
+
+
+         glutInit(&argc,argv);
+         glutInitDisplayMode ( GLUT_RGB | GLUT_DOUBLE );
+         glutInitWindowPosition(0,0);
+         glutInitWindowSize(1000,800);
+         glutCreateWindow("Peaceful Village Scenario");
+         init();
+         glutDisplayFunc(Draw);
+         glutTimerFunc(16, update, 0);
+         glutMainLoop();
+         return 0;
+     }
